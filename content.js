@@ -18,6 +18,27 @@
   menu?.parentElement.classList.add('tn-header');
   // #endregion
 
+  // #region mobile menu
+  const toggleButton = (className, label, target) => {
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.className = className;
+    control.textContent = label;
+    control.setAttribute('aria-expanded', 'false');
+    control.addEventListener('click', () => control.setAttribute('aria-expanded', target.classList.toggle('tn-open')));
+    return control;
+  };
+
+  if (menu) {
+    menu.before(toggleButton('tn-burger', '☰ Меню', menu));
+    menu.querySelectorAll(':scope > li > ul').forEach(submenu => {
+      const sub = toggleButton('tn-sub', '▾', submenu.parentElement);
+      sub.setAttribute('aria-label', 'Підменю');
+      submenu.before(sub);
+    });
+  }
+  // #endregion
+
   // #region toggle
   const button = document.createElement('button');
   button.type = 'button';

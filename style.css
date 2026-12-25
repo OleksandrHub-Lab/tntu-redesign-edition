@@ -6,7 +6,7 @@
   padding: 12px 20px;
   border: 0;
   border-radius: 999px;
-  background: #1d4ed8;
+  background: #2857c3;
   color: #fff;
   font: 600 15px system-ui, sans-serif;
   box-shadow: 0 6px 20px rgb(0 0 0 / .25);
@@ -17,7 +17,7 @@
 html.tn-new body {
   margin: 0 !important;
   background: #f3f5f9 !important;
-  color: #172033 !important;
+  color: #000 !important;
   font: 16px/1.55 system-ui, sans-serif !important;
 }
 html.tn-new .tn-wrap {
@@ -42,65 +42,15 @@ html.tn-new .tn-content > .tn-schedule { order: 1; }
 html.tn-new h2, html.tn-new h3 {
   margin: 8px 0 !important;
   text-align: left !important;
-  color: #172033 !important;
+  color: #89ae1a !important;
   font-family: system-ui, sans-serif !important;
 }
 html.tn-new, html.tn-new body { min-width: 0 !important; }
-html.tn-new #Header {
-  height: auto !important;
-  background: #290000 !important;
-}
-html.tn-new #HeaderTitle {
-  position: relative;
-  width: 100% !important;
-  max-width: 1180px;
-  height: auto !important;
-  aspect-ratio: 1180 / 360;
-  margin: 0 auto !important;
-  background: url("/skin/images/2025/header-tntu2025-bg.png") center top / cover no-repeat;
-}
-html.tn-new #MainLogo {
-  position: absolute;
-  left: 2%;
-  top: 10%;
-  width: 16% !important;
-  height: auto !important;
-}
-html.tn-new #MainLogo img {
-  width: 100% !important;
-  height: auto !important;
-  max-height: none;
-}
-html.tn-new .tn-header #Title {
-  display: block !important;
-  position: absolute;
-  right: 3%;
-  top: 5%;
-  width: 70% !important;
-  height: auto !important;
-  aspect-ratio: 826 / 41;
-  margin: 0 !important;
-  background-size: contain !important;
-  background-repeat: no-repeat !important;
-  background-position: right center !important;
-}
-html.tn-new #HeaderTop, html.tn-new #FooterBox, html.tn-new #FooterBox .Info {
+html.tn-new #FooterBox, html.tn-new #FooterBox .Info {
   width: auto !important;
   max-width: 100% !important;
   height: auto !important;
 }
-html.tn-new #HeaderBtns {
-  float: none !important;
-  width: auto !important;
-  height: auto !important;
-  flex-wrap: wrap !important;
-}
-html.tn-new #HeaderTop {
-  box-sizing: border-box !important;
-  margin: 0 !important;
-  padding: 0 8px !important;
-}
-html.tn-new #HeaderBtns, html.tn-new #MailServerBtn { margin: 0 !important; }
 html.tn-new #Footer { min-width: 0 !important; }
 html.tn-new .tn-content { overflow-wrap: anywhere; }
 html.tn-new .tn-content img, html.tn-new .tn-content iframe {
@@ -146,6 +96,137 @@ html.tn-new .tn-menu > li > a {
 html.tn-new .tn-menu > li > a:hover { background: rgb(255 255 255 / .15) !important; }
 /* #endregion */
 
+/* #region header */
+html.tn-new #Header {
+  position: relative;
+  height: auto !important;
+  background: #290000 !important;
+}
+html.tn-new #HeaderMain { padding: 0 !important; background: none !important; }
+html.tn-new #HeaderTitle {
+  display: grid !important;
+  grid-template-columns: auto 1fr auto;
+  align-content: center;
+  align-items: center;
+  column-gap: 20px;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: none !important;
+  height: 124px !important;
+  margin: 0 !important;
+  padding: 0 400px 0 clamp(12px, 3vw, 48px) !important;
+  background: none !important;
+}
+html.tn-new #MainLogo {
+  grid-row: 1 / 3;
+  width: 84px !important;
+  height: auto !important;
+}
+html.tn-new #MainLogo img {
+  width: 100% !important;
+  height: auto !important;
+  max-height: none;
+}
+html.tn-new #HeaderMain #Title, html.tn-new #HeaderMain #EUA {
+  display: block !important;
+  position: static !important;
+  grid-column: 2;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  color: #fff !important;
+  text-align: left !important;
+  text-indent: 0 !important;
+}
+html.tn-new #HeaderMain #Title {
+  grid-row: 1;
+  align-self: end;
+  font: 700 clamp(17px, 1.7vw, 28px)/1.25 system-ui, sans-serif !important;
+}
+html.tn-new #HeaderMain #EUA {
+  grid-row: 2;
+  align-self: start;
+  opacity: .7;
+  font: 400 14px/1.6 system-ui, sans-serif !important;
+}
+html.tn-new #Title span, html.tn-new #EUA span {
+  display: inline !important;
+  visibility: visible !important;
+  position: static !important;
+}
+html.tn-new #HeaderTitle::after {
+  content: "";
+  grid-column: 3;
+  grid-row: 1 / 3;
+  width: 99px;
+  height: 112px;
+  background: url("/skin/images/2025/header-tntu2025-bg.png") -417px -40px / 529px auto no-repeat;
+  -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent);
+  mask-image: radial-gradient(closest-side, #000 70%, transparent);
+}
+html.tn-new #HeaderTop {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: clamp(12px, 3vw, 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html.tn-new #HeaderBtns {
+  float: none !important;
+  width: auto !important;
+  height: auto !important;
+  gap: 8px;
+  margin: 0 !important;
+}
+html.tn-new #HeaderBtns > * {
+  margin: 0 !important;
+  border-radius: 10px;
+  overflow: hidden;
+}
+html.tn-new #LangBar {
+  display: flex;
+  gap: 16px;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html.tn-new #LangBar li {
+  float: none !important;
+  margin: 0 !important;
+  list-style: none;
+}
+html.tn-new #LangBar a { color: #50a108 !important; }
+html.tn-new #HeaderMain #Menu {
+  justify-content: center;
+  margin: 0 !important;
+  padding: 6px 12px !important;
+  background: rgb(0 0 0 / .28) !important;
+}
+html.tn-new #Menu > li > a { border-radius: 8px; }
+@media (max-width: 800px) {
+  html.tn-new #HeaderTop {
+    position: static;
+    padding: 8px 12px 0 !important;
+  }
+  html.tn-new #HeaderTitle {
+    column-gap: 12px;
+    padding: 0 12px !important;
+  }
+  html.tn-new #HeaderTitle::after { display: none; }
+  html.tn-new #MainLogo { width: 56px !important; }
+}
+/* #endregion */
+
 /* #region schedule */
 html.tn-new .tn-schedule ul { padding-left: 0 !important; list-style: none !important; }
 html.tn-new .tn-schedule li { list-style: none !important; }
@@ -156,10 +237,10 @@ html.tn-new .tn-schedule a {
   border: 1px solid #d8deea;
   border-radius: 10px;
   background: #fff;
-  color: #1d4ed8 !important;
+  color: #2857c3 !important;
   text-decoration: none !important;
 }
-html.tn-new .tn-schedule a:hover { border-color: #1d4ed8; }
+html.tn-new .tn-schedule a:hover { border-color: #2857c3; }
 html.tn-new .tn-schedule dl { display: block !important; margin: 0 !important; }
 html.tn-new .tn-schedule dt {
   float: none !important;

@@ -39,6 +39,52 @@
   }
   // #endregion
 
+  // #region schedule page
+  menu?.querySelectorAll(':scope > li > a').forEach(link => {
+    const target = link.getAttribute('href');
+    if (target && location.search.startsWith(target)) link.parentElement.classList.add('tn-current');
+  });
+
+  content?.querySelectorAll('ul').forEach(list => {
+    const links = [...list.querySelectorAll(':scope > li > a')];
+    if (links.length && !list.querySelector('a[href*="Saturday"]') && links.every(link => link.getAttribute('href')?.endsWith('.pdf'))) list.classList.add('tn-files');
+  });
+
+  const noticeLink = content?.querySelector(':scope > ul a[href*="Saturday"]');
+  if (schedule && noticeLink) {
+    const list = noticeLink.closest('ul');
+    const text = list.previousElementSibling;
+    const originals = [text?.previousElementSibling, text, list].filter(Boolean);
+
+    const card = nodes => {
+      const box = document.createElement('div');
+      box.className = 'tn-card';
+      box.append(...nodes);
+      return box;
+    };
+
+    const quickLinks = [
+      ['Дистанційне навчання', 'https://dl.tntu.edu.ua/'],
+      ['Бібліотека', menu?.querySelector('#menu_library > a, a[href$="/library"]')?.href],
+    ].filter(([, href]) => href).map(([label, href]) => {
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = label;
+      return link;
+    });
+
+    const heading = document.createElement('h3');
+    heading.textContent = 'Швидкі посилання';
+
+    const aside = document.createElement('aside');
+    aside.className = 'tn-aside';
+    aside.append(card(originals.map(node => node.cloneNode(true))), card([heading, ...quickLinks]));
+    originals.forEach(node => node.classList.add('tn-moved'));
+    content.classList.add('tn-with-aside');
+    content.prepend(aside);
+  }
+  // #endregion
+
   // #region toggle
   const button = document.createElement('button');
   button.type = 'button';

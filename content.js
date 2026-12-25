@@ -19,23 +19,60 @@
   // #endregion
 
   // #region mobile menu
-  const toggleButton = (className, label, target) => {
+  const button_ = (className, label, name) => {
     const control = document.createElement('button');
     control.type = 'button';
     control.className = className;
     control.textContent = label;
-    control.setAttribute('aria-expanded', 'false');
-    control.addEventListener('click', () => control.setAttribute('aria-expanded', target.classList.toggle('tn-open')));
+    control.setAttribute('aria-label', name);
     return control;
   };
 
   if (menu) {
-    menu.before(toggleButton('tn-burger', '☰ Меню', menu));
     menu.querySelectorAll(':scope > li > ul').forEach(submenu => {
-      const sub = toggleButton('tn-sub', '▾', submenu.parentElement);
-      sub.setAttribute('aria-label', 'Підменю');
+      const sub = button_('tn-sub', '▾', 'Підменю');
+      sub.setAttribute('aria-expanded', 'false');
+      sub.addEventListener('click', () => sub.setAttribute('aria-expanded', submenu.parentElement.classList.toggle('tn-open')));
       submenu.before(sub);
     });
+
+    const burger = button_('tn-burger', '☰', 'Меню');
+    const close = button_('tn-close', '✕', 'Закрити меню');
+    const backdrop = document.createElement('div');
+    backdrop.className = 'tn-backdrop';
+
+    const setDrawer = open => {
+      menu.classList.toggle('tn-open', open);
+      document.documentElement.classList.toggle('tn-drawer-open', open);
+      burger.setAttribute('aria-expanded', open);
+    };
+
+    burger.setAttribute('aria-expanded', 'false');
+    burger.addEventListener('click', () => setDrawer(true));
+    close.addEventListener('click', () => setDrawer(false));
+    backdrop.addEventListener('click', () => setDrawer(false));
+    document.addEventListener('keydown', event => event.key === 'Escape' && setDrawer(false));
+
+    const extra = (...nodes) => {
+      const item = document.createElement('li');
+      item.className = 'tn-extra';
+      item.append(...nodes);
+      return item;
+    };
+
+    const copies = selector => [...document.querySelectorAll(selector)].map(node => {
+      const copy = node.cloneNode(true);
+      copy.removeAttribute('id');
+      return copy;
+    });
+
+    const membership = document.createElement('p');
+    membership.textContent = document.querySelector('#EUA')?.textContent.trim() ?? '';
+
+    menu.prepend(extra(close), extra(...copies('#ScheduleBtn, #MailServerBtn, #LangBar a')));
+    menu.append(extra(...copies('#MailServer ul a'), membership));
+    menu.before(burger);
+    document.body.append(backdrop);
   }
   // #endregion
 

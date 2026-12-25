@@ -1,0 +1,187 @@
+.tn-toggle {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #1d4ed8;
+  color: #fff;
+  font: 600 15px system-ui, sans-serif;
+  box-shadow: 0 6px 20px rgb(0 0 0 / .25);
+  cursor: pointer;
+}
+
+/* #region layout */
+html.tn-new body {
+  margin: 0 !important;
+  background: #f3f5f9 !important;
+  color: #172033 !important;
+  font: 16px/1.55 system-ui, sans-serif !important;
+}
+html.tn-new .tn-wrap {
+  float: none !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html.tn-new .tn-wrap.tn-content {
+  display: flex !important;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px clamp(12px, 4vw, 48px) 80px !important;
+}
+html.tn-new .tn-content > * { order: 2; }
+html.tn-new .tn-content > .tn-schedule { order: 1; }
+html.tn-new h2, html.tn-new h3 {
+  margin: 8px 0 !important;
+  text-align: left !important;
+  color: #172033 !important;
+  font-family: system-ui, sans-serif !important;
+}
+html.tn-new, html.tn-new body { min-width: 0 !important; }
+html.tn-new #Header {
+  height: auto !important;
+  background: #290000 !important;
+}
+html.tn-new #HeaderTitle {
+  position: relative;
+  width: 100% !important;
+  max-width: 1180px;
+  height: auto !important;
+  aspect-ratio: 1180 / 360;
+  margin: 0 auto !important;
+  background: url("/skin/images/2025/header-tntu2025-bg.png") center top / cover no-repeat;
+}
+html.tn-new #MainLogo {
+  position: absolute;
+  left: 2%;
+  top: 10%;
+  width: 16% !important;
+  height: auto !important;
+}
+html.tn-new #MainLogo img {
+  width: 100% !important;
+  height: auto !important;
+  max-height: none;
+}
+html.tn-new .tn-header #Title {
+  display: block !important;
+  position: absolute;
+  right: 3%;
+  top: 5%;
+  width: 70% !important;
+  height: auto !important;
+  aspect-ratio: 826 / 41;
+  margin: 0 !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: right center !important;
+}
+html.tn-new #HeaderTop, html.tn-new #FooterBox, html.tn-new #FooterBox .Info {
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+html.tn-new #HeaderBtns {
+  float: none !important;
+  width: auto !important;
+  height: auto !important;
+  flex-wrap: wrap !important;
+}
+html.tn-new #HeaderTop {
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 8px !important;
+}
+html.tn-new #HeaderBtns, html.tn-new #MailServerBtn { margin: 0 !important; }
+html.tn-new #Footer { min-width: 0 !important; }
+html.tn-new .tn-content { overflow-wrap: anywhere; }
+html.tn-new .tn-content img, html.tn-new .tn-content iframe {
+  max-width: 100%;
+  height: auto;
+}
+/* #endregion */
+
+/* #region navigation */
+html.tn-new .tn-header {
+  height: auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  background: #290000 !important;
+  padding: 0 0 8px !important;
+}
+html.tn-new .tn-header h1, html.tn-new .tn-header h5 { display: none !important; }
+html.tn-new .tn-header img { max-height: 48px; width: auto; }
+html.tn-new .tn-menu {
+  position: static !important;
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: auto !important;
+  height: auto !important;
+  justify-content: center;
+  margin: 8px 0 0 !important;
+  padding: 0 !important;
+  background: none !important;
+}
+html.tn-new .tn-menu > li {
+  float: none !important;
+  width: auto !important;
+  list-style: none !important;
+  background: none !important;
+}
+html.tn-new .tn-menu > li > a {
+  display: block;
+  padding: 8px 12px !important;
+  border-radius: 8px;
+  color: #fff !important;
+}
+html.tn-new .tn-menu > li > a:hover { background: rgb(255 255 255 / .15) !important; }
+/* #endregion */
+
+/* #region schedule */
+html.tn-new .tn-schedule ul { padding-left: 0 !important; list-style: none !important; }
+html.tn-new .tn-schedule li { list-style: none !important; }
+html.tn-new .tn-schedule a {
+  display: inline-block;
+  margin: 3px;
+  padding: 7px 12px;
+  border: 1px solid #d8deea;
+  border-radius: 10px;
+  background: #fff;
+  color: #1d4ed8 !important;
+  text-decoration: none !important;
+}
+html.tn-new .tn-schedule a:hover { border-color: #1d4ed8; }
+html.tn-new .tn-schedule dl { display: block !important; margin: 0 !important; }
+html.tn-new .tn-schedule dt {
+  float: none !important;
+  width: auto !important;
+  margin: 16px 0 6px !important;
+  text-align: left !important;
+  font-weight: 700;
+}
+html.tn-new .tn-schedule dd {
+  margin: 0 !important;
+  padding: 14px 16px !important;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgb(23 32 51 / .08);
+}
+html.tn-new .tn-schedule table {
+  width: 100% !important;
+  border-collapse: collapse;
+  background: #fff;
+}
+html.tn-new .tn-schedule th, html.tn-new .tn-schedule td {
+  padding: 10px !important;
+  border: 1px solid #d8deea !important;
+}
+/* #endregion */

@@ -821,7 +821,7 @@ html.tn-new #Schedule #FacultiesList li.tn-unavailable::before { content: attr(d
 
 /* #region site map */
 .tn-map { display: none; }
-html.tn-new #SiteMap { display: none !important; }
+html.tn-new #Content #SiteMap { display: none !important; }
 html.tn-new .tn-map { display: block; }
 html.tn-new .tn-map [hidden] { display: none !important; }
 html.tn-new .tn-map ul { margin: 0 !important; padding: 0 !important; list-style: none !important; }
@@ -1014,6 +1014,53 @@ html.tn-new #Content ul.ContentMenu > li > a:hover, html.tn-new #Content ul.Cont
 html.tn-new #Content ul.ContentMenu > li > a:hover::after { transform: translateX(4px); }
 html.tn-new #Content .Print { text-align: right; font-size: 14px; }
 html.tn-new #Content #LastChanges { color: #5f4b51; font-size: 14px; }
+/* #endregion */
+
+/* #region home page */
+html.tn-new #Menu a:has(.BigE) { white-space: nowrap; }
+html.tn-new .tn-home #SubHeaderBox { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 0 !important; }
+html.tn-new .tn-home #Certs { float: none !important; }
+html.tn-new .tn-home #QMCerts { width: auto !important; max-width: 360px; margin: 0 !important; }
+html.tn-new .tn-home .tn-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; min-height: 0 !important; }
+html.tn-new .tn-home .tn-tools > div { float: none !important; width: auto !important; margin: 0 !important; }
+html.tn-new .tn-home .tn-tools > div:not(:first-child) { order: -1; flex: 1 1 320px; min-width: 0; }
+html.tn-new .tn-home #SearchBox { width: auto !important; padding: 0 !important; }
+html.tn-new .tn-home .tn-banners { display: flex; flex-wrap: wrap; gap: 16px; min-height: 0 !important; padding: 0 !important; }
+html.tn-new .tn-home .tn-banners > a { flex: 2 1 480px; min-width: 0; font-size: 0 !important; }
+html.tn-new .tn-home #BannerBlockR { flex: 1 1 280px; width: auto !important; margin: 0 !important; font-size: 0 !important; }
+html.tn-new .tn-home .tn-banners img { display: block; width: 100%; height: auto; border-radius: 12px; }
+html.tn-new .tn-home #News { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; width: auto !important; overflow: visible !important; }
+html.tn-new .tn-home #News > .NewsCol, html.tn-new .tn-home #NoticesCol { float: none !important; width: auto !important; min-width: 0; margin: 0 !important; }
+html.tn-new .tn-home #NoticesCol { grid-column: 4; grid-row: 1; }
+html.tn-new .tn-home #News ul { margin: 0 !important; padding: 0 !important; list-style: none !important; }
+html.tn-new .tn-home #News li {
+  overflow: hidden;
+  margin: 0 0 16px !important;
+  padding: 12px !important;
+  border: 1px solid #eadfe2 !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  font-size: 14px !important;
+  list-style: none !important;
+}
+html.tn-new .tn-home #News li:hover { border-color: #8a1538 !important; box-shadow: 0 4px 16px rgb(41 0 0 / .1) !important; }
+html.tn-new .tn-home #News a { color: #17090d !important; text-decoration: none; }
+html.tn-new .tn-home #News li .Photo { width: auto !important; margin: -12px -12px 12px !important; }
+html.tn-new .tn-home #News li .Photo img { display: block; width: 100%; height: auto; }
+html.tn-new .tn-home #Notices h4.Title { margin: -12px -12px 8px !important; padding: 8px 12px !important; font-size: 14px !important; }
+html.tn-new .tn-home #NoticeTitle { margin: 0 0 12px !important; padding: 0 0 8px !important; border-bottom: 2px solid #8a1538; color: #290000 !important; text-shadow: none; }
+html.tn-new #TNTU > #SiteMap { width: auto !important; padding: 24px clamp(12px, 4vw, 48px); }
+html.tn-new #TNTU > #SiteMap .FeedBox { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 24px; width: auto !important; }
+html.tn-new #TNTU > #SiteMap .Col { float: none !important; width: auto !important; margin: 0 !important; }
+@media (max-width: 1200px) {
+  html.tn-new .tn-home #News { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.tn-new .tn-home #NoticesCol { grid-column: 1 / -1; grid-row: auto; }
+}
+@media (max-width: 700px) {
+  html.tn-new .tn-home #News { grid-template-columns: minmax(0, 1fr); }
+  html.tn-new .tn-home #SubHeaderBox { padding: 0 !important; }
+  html.tn-new .tn-home #QuickContacts { justify-content: flex-start; }
+}
 /* #endregion */
 
 /* #region typography */

@@ -4,7 +4,7 @@
   // #region markup
   const headings = [...document.querySelectorAll('h2')];
   const schedule = headings.find(h => h.textContent.trim().startsWith('Розклади занять'))?.parentElement;
-  const content = schedule?.parentElement ?? headings[0]?.parentElement;
+  const content = schedule?.parentElement ?? document.querySelector('#Content') ?? document.querySelector('#Page');
 
   for (let node = content; node && node !== document.body; node = node.parentElement) {
     node.classList.add('tn-wrap');
@@ -12,10 +12,20 @@
   content?.classList.add('tn-content');
   schedule?.classList.add('tn-schedule');
 
-  const menu = [...document.querySelectorAll('ul')]
+  const menu = document.querySelector('#Menu') ?? [...document.querySelectorAll('ul')]
     .find(ul => ul.querySelector(':scope > li > a[href="?p=uk/main"], :scope > li > a[href="?p=en/main"]'));
   menu?.classList.add('tn-menu');
   menu?.parentElement.classList.add('tn-header');
+  // #endregion
+
+  // #region home page
+  const news = document.querySelector('#Page > #News');
+
+  if (news) {
+    news.parentElement.classList.add('tn-home');
+    document.querySelector('#Page > div > div > #SocialNets')?.closest('#Page > div')?.classList.add('tn-tools');
+    document.querySelector('#BannerBlockR')?.parentElement.classList.add('tn-banners');
+  }
   // #endregion
 
   // #region mobile menu

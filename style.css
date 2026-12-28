@@ -972,7 +972,6 @@ html.tn-new #MenuPanel a {
   text-shadow: none !important;
   text-decoration: none;
 }
-html.tn-new #MenuPanel .BigE { margin-right: 1px; }
 html.tn-new #MenuPanel a:hover, html.tn-new #MenuPanel a:focus-visible { background: #fde8ef !important; }
 html.tn-new #MenuPanel li.Active > span > a, html.tn-new #MenuPanel li.Active > a { background: #8a1538 !important; color: #fff !important; font-weight: 700; }
 html.tn-new #MenuPanel .Tree ul { margin: 4px 0 4px 12px !important; padding-left: 8px !important; border-left: 2px solid #eadfe2 !important; }
@@ -1019,6 +1018,26 @@ html.tn-new #Content #LastChanges { color: #5f4b51; font-size: 14px; }
 
 /* #region typography */
 html.tn-new #TNTU, html.tn-new #TNTU *, html.tn-new .tn-toggle { font-family: Manrope, system-ui, sans-serif !important; }
+/* #endregion */
+
+/* #region e letter */
+html.tn-new #TNTU .BigE, html.tn-new .BigE {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35em;
+  height: 1.35em;
+  margin-right: 1px;
+  border-radius: 6px;
+  background: #c2185b;
+  color: #fff !important;
+  font-family: Manrope, system-ui, sans-serif !important;
+  font-size: inherit !important;
+  font-style: normal !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  vertical-align: middle;
+}
 /* #endregion */
 
 /* #region email signs */

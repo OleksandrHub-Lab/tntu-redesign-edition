@@ -777,3 +777,10 @@ html.tn-new #Schedule ul.Groups .ExamsAct { color: #1b6b2a !important; }
 /* #region typography */
 html.tn-new #TNTU, html.tn-new #TNTU *, html.tn-new .tn-toggle { font-family: Manrope, system-ui, sans-serif !important; }
 /* #endregion */
+
+/* #region email signs */
+.tn-at { display: none; }
+html.tn-new .tn-at { display: inline !important; }
+html.tn-new img[alt="at"] { display: none !important; }
+html.tn-new .tn-email { white-space: nowrap; }
+/* #endregion */

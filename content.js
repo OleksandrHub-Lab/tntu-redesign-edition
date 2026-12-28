@@ -122,6 +122,16 @@
   }
   // #endregion
 
+  // #region email signs
+  document.querySelectorAll('img[alt="at"]').forEach(image => {
+    const sign = document.createElement('span');
+    sign.className = 'tn-at';
+    sign.textContent = '@';
+    image.after(sign);
+    image.parentElement.classList.add('tn-email');
+  });
+  // #endregion
+
   // #region toggle
   const button = document.createElement('button');
   button.type = 'button';

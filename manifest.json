@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ТНТУ: новий дизайн",
-  "version": "0.15.1",
+  "version": "0.15.3",
   "description": "Кнопка, що вмикає новий дизайн на сайті ТНТУ",
   "content_scripts": [
     {

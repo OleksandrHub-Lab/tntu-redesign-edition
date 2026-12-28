@@ -242,6 +242,23 @@
   }
   // #endregion
 
+  // #region credits
+  document.querySelector('#Design')?.insertAdjacentHTML('beforeend', `
+    <span class="tn-credits">, redesign by <a href="https://github.com/OleksandrHub" target="_blank" rel="noopener">Oleksandr Klishch</a>
+    &amp; <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></span>`);
+  // #endregion
+
+  // #region partners
+  const partners = document.querySelector('#BannersBlock > div:last-child');
+
+  if (partners && document.querySelector('#BannersBlock iframe[src*="facebook"]')) {
+    partners.insertAdjacentHTML('beforeend', `
+      <a class="tn-fb" href="https://www.facebook.com/tntu.ip" target="_blank" rel="noopener">
+        <img src="images/icon-fb.png" alt=""><span>Facebook ТНТУ</span>
+      </a>`);
+  }
+  // #endregion
+
   // #region footer map
   const footerMap = document.querySelector('#TNTU > #SiteMap .FeedBox');
 

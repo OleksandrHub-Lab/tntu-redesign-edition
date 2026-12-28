@@ -504,6 +504,20 @@ html.tn-new .tn-card:first-child { border-left: 4px solid #c2185b; background: #
 html.tn-new .tn-card h3 { margin-top: 0 !important; padding: 0 !important; font-size: 20px; }
 html.tn-new .tn-card ul { padding: 0 !important; list-style: none; }
 html.tn-new .tn-card a { display: block; padding: 10px 0; }
+html.tn-new .tn-card:not(:first-child) a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  margin: 0 -12px;
+  padding: 0 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background-color .15s;
+}
+html.tn-new .tn-card:not(:first-child) a::after { content: "→"; transition: transform .15s; }
+html.tn-new .tn-card:not(:first-child) a:hover, html.tn-new .tn-card:not(:first-child) a:focus-visible { background: #fde8ef; text-decoration: underline; }
+html.tn-new .tn-card:not(:first-child) a:hover::after { transform: translateX(4px); }
 @media (min-width: 1101px) {
   html.tn-new .tn-content.tn-with-aside { position: relative; padding-right: calc(clamp(12px, 4vw, 48px) + 344px) !important; }
   html.tn-new .tn-aside { position: absolute; top: 24px; right: clamp(12px, 4vw, 48px); width: 320px; }

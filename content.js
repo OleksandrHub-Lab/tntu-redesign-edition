@@ -28,6 +28,17 @@
     news.querySelectorAll('.NewsCol .NewsList').forEach(list => [...list.children].forEach((item, row) => {
       item.style.order = row;
     }));
+    document.body.insertAdjacentHTML('beforeend', `
+      <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+        <filter id="tn-duotone" color-interpolation-filters="sRGB">
+          <feColorMatrix type="saturate" values="0"/>
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues="0.18 0.54 1"/>
+            <feFuncG type="table" tableValues="0.08 0.08 1"/>
+            <feFuncB type="table" tableValues="0.04 0.22 1"/>
+          </feComponentTransfer>
+        </filter>
+      </svg>`);
   }
   // #endregion
 
@@ -232,22 +243,29 @@
   // #endregion
 
   // #region footer map
-  const VISIBLE_FOOTER_LINKS = 5;
+  const footerMap = document.querySelector('#TNTU > #SiteMap .FeedBox');
 
-  document.querySelectorAll('#TNTU > #SiteMap li.Part').forEach(part => {
-    const hidden = part.querySelectorAll(':scope > ul > li').length - VISIBLE_FOOTER_LINKS;
-    if (hidden < 2) return;
+  if (footerMap) {
+    const parts = [...footerMap.querySelectorAll('li.Part')];
+    const tabs = document.createElement('div');
+    tabs.className = 'tn-foot-tabs';
 
-    const label = () => part.classList.contains('tn-open') ? 'Згорнути ▴' : `Ще ${hidden} ▾`;
-    const more = button_('tn-part-more', label(), `Усі посилання розділу: ${part.querySelector('h2')?.textContent.trim()}`);
-    part.classList.add('tn-long');
-    more.setAttribute('aria-expanded', 'false');
-    more.addEventListener('click', () => {
-      more.setAttribute('aria-expanded', part.classList.toggle('tn-open'));
-      more.textContent = label();
+    const select = index => parts.forEach((part, i) => {
+      part.classList.toggle('tn-active', i === index);
+      tabs.children[i].setAttribute('aria-pressed', i === index);
     });
-    part.append(more);
-  });
+
+    parts.forEach((part, index) => {
+      const heading = part.querySelector('h2');
+      const tab = button_('tn-foot-tab', '', `Розділ: ${heading.textContent.trim()}`);
+      tab.append(...[...(heading.querySelector('a') ?? heading).childNodes].map(node => node.cloneNode(true)));
+      tab.addEventListener('click', () => select(index));
+      tabs.append(tab);
+    });
+
+    footerMap.prepend(tabs);
+    select(0);
+  }
   // #endregion
 
   // #region unavailable faculties

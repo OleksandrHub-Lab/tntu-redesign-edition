@@ -1020,15 +1020,47 @@ html.tn-new #Content #LastChanges { color: #5f4b51; font-size: 14px; }
 html.tn-new #Menu a:has(.BigE) { white-space: nowrap; }
 html.tn-new .tn-home #SubHeaderBox { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 0 !important; }
 html.tn-new .tn-home #Certs { float: none !important; }
-html.tn-new .tn-home #QMCerts { width: auto !important; max-width: 360px; margin: 0 !important; }
+html.tn-new .tn-home #QMCerts { display: flex !important; align-items: center; gap: 12px; box-sizing: border-box; width: auto !important; max-width: 560px; margin: 0 !important; padding: 12px 16px; border: 1px solid #eadfe2; border-left: 4px solid #8a1538; border-radius: 12px; background: #fff; }
+html.tn-new .tn-home #QMCerts > span { margin: 0 !important; padding: 0 !important; color: #5f4b51; font-size: 12px; line-height: 1.45; text-align: left; }
+html.tn-new .tn-home #QMCerts > span:first-child { flex: 1; min-width: 0; }
+html.tn-new .tn-home #QMCerts b { display: block; margin-top: 4px; color: #8a1538; font-size: 16px; font-weight: 800; }
+html.tn-new .tn-home #QMCerts img { display: block; max-width: 44px; height: auto; }
 html.tn-new .tn-home .tn-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; min-height: 0 !important; }
 html.tn-new .tn-home .tn-tools > div { float: none !important; width: auto !important; margin: 0 !important; }
 html.tn-new .tn-home .tn-tools > div:not(:first-child) { order: -1; flex: 1 1 320px; min-width: 0; }
 html.tn-new .tn-home #SearchBox { width: auto !important; padding: 0 !important; }
-html.tn-new .tn-home .tn-banners { display: flex; flex-wrap: wrap; gap: 16px; min-height: 0 !important; padding: 0 !important; }
+html.tn-new .tn-home .tn-banners { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; min-height: 0 !important; padding: 0 !important; }
 html.tn-new .tn-home .tn-banners > a { flex: 2 1 480px; min-width: 0; font-size: 0 !important; }
 html.tn-new .tn-home #BannerBlockR { flex: 1 1 280px; width: auto !important; margin: 0 !important; font-size: 0 !important; }
 html.tn-new .tn-home .tn-banners img { display: block; width: 100%; height: auto; border-radius: 12px; }
+html.tn-new .tn-home .tn-banners a:hover, html.tn-new .tn-home .tn-banners a:focus-visible { box-shadow: 0 4px 16px rgb(138 21 56 / .35); }
+html.tn-new .tn-home #SearchBox .gsc-control-searchbox-only, html.tn-new .tn-home #SearchBox .gsc-control-cse { padding: 0 !important; border: 0 !important; background: none !important; }
+html.tn-new .tn-home #SearchBox table { margin: 0 !important; border-collapse: collapse; }
+html.tn-new .tn-home #SearchBox form.gsc-search-box { margin: 0 !important; padding: 6px !important; border: 1px solid #eadfe2 !important; border-radius: 14px !important; background: #fff !important; }
+html.tn-new .tn-home #SearchBox form.gsc-search-box:focus-within { border-color: #8a1538 !important; box-shadow: 0 0 0 3px #fde8ef; }
+html.tn-new .tn-home #SearchBox .gsc-input-box { height: 44px !important; padding: 0 8px !important; border: 0 !important; box-shadow: none !important; background: #fff !important; }
+html.tn-new .tn-home #SearchBox input.gsc-input { height: 44px !important; color: #17090d; font: inherit; font-size: 15px !important; }
+html.tn-new .tn-home #SearchBox td.gsc-search-button { width: 1%; }
+html.tn-new .tn-home #SearchBox button.gsc-search-button { display: flex; align-items: center; justify-content: center; min-width: 56px; height: 44px; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 10px !important; background: #8a1538 !important; cursor: pointer; }
+html.tn-new .tn-home #SearchBox button.gsc-search-button:hover { background: #c2185b !important; }
+html.tn-new .tn-home #SearchBox button.gsc-search-button svg { width: 18px; height: 18px; fill: #fff; }
+html.tn-new .tn-home #SearchBox .gsc-clear-button { display: none !important; }
+html.tn-new .tn-home .tn-banners img,
+html.tn-new .tn-home #QMCerts img,
+html.tn-new .tn-home #SocialNets img,
+html.tn-new .tn-home #Notices li img,
+html.tn-new #Banners img { filter: url("#tn-duotone"); }
+html.tn-new #Banners iframe { filter: grayscale(1) sepia(1) hue-rotate(-40deg) saturate(1.6); }
+html.tn-new #Banners { box-sizing: border-box; width: auto !important; height: auto !important; margin: 0 !important; padding: 32px clamp(12px, 4vw, 48px) !important; border-top: 1px solid #eadfe2; background: #fff !important; }
+html.tn-new #BannersBlock { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; background: none !important; }
+html.tn-new #BannersBlock > div:first-child { order: 2; flex: 0 1 300px; max-width: 100%; overflow: hidden; border: 1px solid #eadfe2; border-radius: 12px; }
+html.tn-new #BannersBlock > div:first-child iframe { display: block; float: none !important; max-width: 100%; margin: 0 !important; }
+html.tn-new #BannersBlock > div:last-child { display: grid; flex: 1 1 600px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; width: auto !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+html.tn-new #BannersBlock > div:last-child br { display: none; }
+html.tn-new #BannersBlock > div:last-child > * { display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 0; height: 112px; margin: 0 !important; padding: 12px; border: 1px solid #eadfe2; border-radius: 12px; background: #fff; }
+html.tn-new #BannersBlock > div:last-child > *:hover, html.tn-new #BannersBlock > div:last-child > *:focus-within { border-color: #8a1538; box-shadow: 0 4px 16px rgb(41 0 0 / .1); }
+html.tn-new #BannersBlock > div:last-child span a { display: flex; align-items: center; justify-content: center; height: 100%; min-width: 0; }
+html.tn-new #BannersBlock > div:last-child img { display: block; width: auto; height: auto; max-width: 100%; max-height: 86px; margin: 0 !important; }
 html.tn-new .tn-home #News { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); align-content: start; gap: 16px; box-sizing: border-box; width: auto !important; padding-right: 356px; overflow: visible !important; }
 html.tn-new .tn-home #News > .NewsCol, html.tn-new .tn-home #News .NewsList { display: contents !important; }
 html.tn-new .tn-home #News li {
@@ -1058,18 +1090,24 @@ html.tn-new .tn-home #Notices h4.Title { margin: 0 0 4px !important; padding: 0 
 html.tn-new .tn-home #Notices h4.Title.Alert { color: #c2185b !important; }
 html.tn-new .tn-home #NoticeTitle { margin: 0 0 12px !important; padding: 0 0 8px !important; border-bottom: 2px solid #8a1538; color: #290000 !important; text-shadow: none; }
 html.tn-new #TNTU > #SiteMap { width: auto !important; padding: 32px clamp(12px, 4vw, 48px) !important; border-top: 1px solid #eadfe2; background: #fff !important; }
-html.tn-new #TNTU > #SiteMap .FeedBox { display: block !important; columns: 260px; column-gap: 16px; width: auto !important; margin: 0 !important; }
+html.tn-new #TNTU > #SiteMap .FeedBox { display: block !important; width: auto !important; margin: 0 !important; }
 html.tn-new #TNTU > #SiteMap .Col { display: contents !important; }
 html.tn-new #TNTU > #SiteMap ul { margin: 0 !important; padding: 0 !important; list-style: none !important; }
 html.tn-new #TNTU > #SiteMap li { margin: 0 !important; padding: 0 !important; background: none !important; list-style: none !important; }
-html.tn-new #TNTU > #SiteMap li.Part { break-inside: avoid; margin-bottom: 16px !important; padding: 16px !important; border: 1px solid #eadfe2; border-radius: 12px; background: #faf7f8 !important; }
-html.tn-new #TNTU > #SiteMap h2 { margin: 0 0 8px !important; padding: 0 0 8px !important; border-bottom: 2px solid #8a1538; font-size: 16px !important; }
-html.tn-new #TNTU > #SiteMap h2 a { color: #290000 !important; }
-html.tn-new #TNTU > #SiteMap li li a { background-image: none !important; display: block; padding: 6px 8px; border-radius: 8px; color: #5f4b51 !important; font-size: 14px; font-weight: 400; text-decoration: none; }
-html.tn-new #TNTU > #SiteMap a:hover { background: #fde8ef; color: #8a1538 !important; }
-html.tn-new #TNTU > #SiteMap li.tn-long:not(.tn-open) > ul > li:nth-child(n + 6) { display: none !important; }
-.tn-part-more { display: none; }
-html.tn-new .tn-part-more { display: block; min-height: 44px; margin-top: 4px; padding: 0 8px; border: 0; background: none; color: #8a1538; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.tn-foot-tabs { display: none; }
+html.tn-new .tn-foot-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+html.tn-new .tn-foot-tab { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #eadfe2; border-radius: 999px; background: #faf7f8; color: #290000; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+html.tn-new .tn-foot-tab:hover { border-color: #8a1538; color: #8a1538; }
+html.tn-new .tn-foot-tab[aria-pressed="true"] { border-color: #8a1538; background: #8a1538; color: #fff; }
+html.tn-new #TNTU > #SiteMap li.Part:not(.tn-active) { display: none !important; }
+html.tn-new #TNTU > #SiteMap li.Part { margin-top: 16px !important; padding: 20px !important; border-radius: 16px; background: #faf7f8 !important; }
+html.tn-new #TNTU > #SiteMap h2 { margin: 0 0 12px !important; padding: 0 !important; font-size: 18px !important; }
+html.tn-new #TNTU > #SiteMap h2 a { color: #8a1538 !important; }
+html.tn-new #TNTU > #SiteMap h2 a::after { content: " →"; }
+html.tn-new #TNTU > #SiteMap li.Part > ul { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 8px; }
+html.tn-new #TNTU > #SiteMap li li a { display: flex; align-items: center; box-sizing: border-box; height: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid #eadfe2; border-radius: 10px; background: #fff !important; color: #17090d !important; font-size: 14px; font-weight: 400; text-decoration: none; }
+html.tn-new #TNTU > #SiteMap li li a { white-space: normal; flex-wrap: wrap; }
+html.tn-new #TNTU > #SiteMap li li a:hover, html.tn-new #TNTU > #SiteMap li li a:focus-visible { border-color: #8a1538; background: #fde8ef !important; color: #8a1538 !important; }
 @media (max-width: 1200px) {
   html.tn-new .tn-home #News { padding-right: 0; }
   html.tn-new .tn-home #NoticesCol { position: static; order: -1; grid-column: 1 / -1; width: auto !important; max-height: 420px; }

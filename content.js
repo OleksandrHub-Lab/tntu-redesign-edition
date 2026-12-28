@@ -25,6 +25,10 @@
     news.parentElement.classList.add('tn-home');
     document.querySelector('#Page > div > div > #SocialNets')?.closest('#Page > div')?.classList.add('tn-tools');
     document.querySelector('#BannerBlockR')?.parentElement.classList.add('tn-banners');
+    news.querySelectorAll('.NewsCol .NewsList').forEach((list, column) => [...list.children].forEach((item, row) => {
+      item.style.order = row;
+      if (!column && !row) item.classList.add('tn-featured');
+    }));
   }
   // #endregion
 
@@ -226,6 +230,25 @@
       element('div', 'tn-map-body', side, element('div', 'tn-map-main', results, ...panels))));
     show(0);
   }
+  // #endregion
+
+  // #region footer map
+  const VISIBLE_FOOTER_LINKS = 5;
+
+  document.querySelectorAll('#TNTU > #SiteMap li.Part').forEach(part => {
+    const hidden = part.querySelectorAll(':scope > ul > li').length - VISIBLE_FOOTER_LINKS;
+    if (hidden < 2) return;
+
+    const label = () => part.classList.contains('tn-open') ? 'Згорнути ▴' : `Ще ${hidden} ▾`;
+    const more = button_('tn-part-more', label(), `Усі посилання розділу: ${part.querySelector('h2')?.textContent.trim()}`);
+    part.classList.add('tn-long');
+    more.setAttribute('aria-expanded', 'false');
+    more.addEventListener('click', () => {
+      more.setAttribute('aria-expanded', part.classList.toggle('tn-open'));
+      more.textContent = label();
+    });
+    part.append(more);
+  });
   // #endregion
 
   // #region unavailable faculties

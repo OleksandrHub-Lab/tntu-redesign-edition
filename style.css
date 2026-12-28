@@ -1050,12 +1050,14 @@ html.tn-new .tn-home #QMCerts img,
 html.tn-new .tn-home #SocialNets img,
 html.tn-new .tn-home #Notices li img,
 html.tn-new #Banners img { filter: url("#tn-duotone"); }
-html.tn-new #Banners iframe { filter: grayscale(1) sepia(1) hue-rotate(-40deg) saturate(1.6); }
+html.tn-new #Banners iframe { filter: grayscale(1); }
+html.tn-new #BannersBlock > div:first-child { position: relative; }
+html.tn-new #BannersBlock > div:first-child::after { content: ""; position: absolute; inset: 0; background: #7a1a28; mix-blend-mode: color; pointer-events: none; }
 html.tn-new #Banners { box-sizing: border-box; width: auto !important; height: auto !important; margin: 0 !important; padding: 32px clamp(12px, 4vw, 48px) !important; border-top: 1px solid #eadfe2; background: #fff !important; }
 html.tn-new #BannersBlock { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; background: none !important; }
 html.tn-new #BannersBlock > div:first-child { order: 2; flex: 0 1 300px; max-width: 100%; overflow: hidden; border: 1px solid #eadfe2; border-radius: 12px; }
 html.tn-new #BannersBlock > div:first-child iframe { display: block; float: none !important; max-width: 100%; margin: 0 !important; }
-html.tn-new #BannersBlock > div:last-child { display: grid; flex: 1 1 600px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; width: auto !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+html.tn-new #BannersBlock > div:last-child { display: grid; flex: 1 1 600px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 12px; width: auto !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
 html.tn-new #BannersBlock > div:last-child br { display: none; }
 html.tn-new #BannersBlock > div:last-child > * { display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 0; height: 112px; margin: 0 !important; padding: 12px; border: 1px solid #eadfe2; border-radius: 12px; background: #fff; }
 html.tn-new #BannersBlock > div:last-child > *:hover, html.tn-new #BannersBlock > div:last-child > *:focus-within { border-color: #8a1538; box-shadow: 0 4px 16px rgb(41 0 0 / .1); }

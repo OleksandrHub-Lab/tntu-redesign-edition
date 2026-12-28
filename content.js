@@ -76,6 +76,148 @@
   }
   // #endregion
 
+  // #region site map
+  const siteMap = document.querySelector('#SiteMap > ul');
+
+  if (siteMap) {
+    const BIG_GROUP_LINKS = 30;
+    const MAX_RESULTS = 120;
+    const element = (tag, className, ...children) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      node.append(...children);
+      return node;
+    };
+    const normalize = text => text.toLocaleLowerCase('uk').replace(/[’ʼ`]/g, "'").replace(/\s+/g, ' ').trim();
+
+    const read = list => [...list.children].reduce((nodes, child) => {
+      if (child.tagName === 'LI') {
+        const link = child.querySelector(':scope > a');
+        nodes.push({
+          link,
+          label: (link ?? child.firstChild)?.textContent.trim() ?? '',
+          children: [...child.querySelectorAll(':scope > ul')].flatMap(read),
+        });
+      } else if (child.tagName === 'UL') {
+        (nodes.at(-1)?.children ?? nodes).push(...read(child));
+      }
+      return nodes;
+    }, []);
+
+    const count = node => node.children.reduce((total, child) => total + 1 + count(child), 0);
+    const title = node => node.link ? node.link.cloneNode(true) : element('span', '', node.label);
+    const nestedList = nodes => element('ul', '', ...nodes.map(node =>
+      element('li', '', title(node), ...(node.children.length ? [nestedList(node.children)] : []))));
+
+    const block = (nodes, depth, anchors) => {
+      const heading = `h${Math.min(depth, 6)}`;
+      const leaves = nodes.filter(node => !node.children.length);
+      const small = nodes.filter(node => node.children.length && count(node) <= BIG_GROUP_LINKS);
+      const big = nodes.filter(node => count(node) > BIG_GROUP_LINKS);
+      const parts = [];
+
+      if (leaves.length) parts.push(element('ul', 'tn-map-links', ...leaves.map(node => element('li', '', title(node)))));
+      if (small.length) parts.push(element('div', 'tn-map-tiles', ...small.map(node =>
+        element('article', 'tn-map-tile', element(heading, '', title(node)), nestedList(node.children)))));
+
+      big.forEach(node => {
+        const group = element('section', 'tn-map-group', element(heading, '', title(node)));
+        anchors.push({ label: node.label, group });
+        group.append(...block(node.children, depth + 1, anchors));
+        parts.push(group);
+      });
+      return parts;
+    };
+
+    const roots = read(siteMap);
+    const sections = roots.filter(node => node.children.length);
+    const singles = roots.filter(node => !node.children.length);
+
+    const index = [];
+    const collect = (nodes, path) => nodes.forEach(node => {
+      index.push({ node, path: path.join(' › '), label: normalize(node.label), full: normalize([...path, node.label].join(' ')) });
+      collect(node.children, [...path, node.label]);
+    });
+    collect(roots, []);
+
+    const panels = sections.map(section => {
+      const anchors = [];
+      const body = block(section.children, 3, anchors);
+      const panel = element('section', 'tn-map-panel', element('h2', '', title(section)));
+
+      if (anchors.length > 1) panel.append(element('nav', 'tn-map-jumps', ...anchors.map(({ label, group }) => {
+        const jump = button_('tn-map-jump', label, `Перейти до: ${label}`);
+        jump.addEventListener('click', () => group.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        return jump;
+      })));
+
+      panel.append(...body);
+      return panel;
+    });
+
+    const tabs = sections.map((section, position) => {
+      const tab = button_('tn-map-tab', '', section.label);
+      tab.append(element('span', '', section.label), element('small', '', String(count(section))));
+      tab.addEventListener('click', () => {
+        search.value = '';
+        show(position);
+      });
+      return tab;
+    });
+
+    let active = 0;
+    const results = element('section', 'tn-map-panel');
+
+    const show = position => {
+      active = position;
+      results.hidden = true;
+      panels.forEach((panel, i) => panel.hidden = i !== position);
+      tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', i === position));
+    };
+
+    const find = () => {
+      const query = normalize(search.value);
+      if (!query) return show(active);
+
+      const words = query.split(' ');
+      const found = index.filter(entry => words.every(word => entry.full.includes(word)) && words.some(word => entry.label.includes(word)));
+      const note = found.length > MAX_RESULTS ? `Показано ${MAX_RESULTS} з ${found.length}. Уточніть запит.` : `Знайдено: ${found.length}`;
+
+      panels.forEach(panel => panel.hidden = true);
+      tabs.forEach(tab => tab.setAttribute('aria-pressed', 'false'));
+      results.hidden = false;
+      results.replaceChildren(
+        element('h2', '', found.length ? 'Результати пошуку' : 'Нічого не знайдено'),
+        element('p', 'tn-map-note', note),
+        element('ul', 'tn-map-results', ...found.slice(0, MAX_RESULTS).map(({ node, path }) =>
+          element('li', '', title(node), element('small', '', path || 'Головне меню')))),
+      );
+    };
+
+    const search = element('input', 'tn-map-search');
+    search.type = 'search';
+    search.placeholder = 'Що шукаєте? Кафедра, бібліотека, гуртожиток…';
+    search.setAttribute('aria-label', 'Пошук по мапі сайту');
+    search.addEventListener('input', find);
+
+    const hero = element('div', 'tn-map-hero',
+      element('h1', '', 'Мапа сайту'),
+      element('p', '', `Сторінок у каталозі: ${index.length}`),
+      search);
+
+    const side = element('aside', 'tn-map-side',
+      element('nav', 'tn-map-tabs', ...tabs),
+      element('ul', 'tn-map-singles', ...singles.map(node => element('li', '', title(node)))));
+
+    const heading = siteMap.parentElement.previousElementSibling;
+    if (heading?.tagName === 'H2') heading.classList.add('tn-moved');
+
+    siteMap.parentElement.after(element('div', 'tn-map', hero,
+      element('div', 'tn-map-body', side, element('div', 'tn-map-main', results, ...panels))));
+    show(0);
+  }
+  // #endregion
+
   // #region unavailable faculties
   const SHORT_NAMES = [
     ['інженерії машин', 'ФМТ'],

@@ -1029,7 +1029,7 @@ html.tn-new .tn-home .tn-banners { display: flex; flex-wrap: wrap; gap: 16px; mi
 html.tn-new .tn-home .tn-banners > a { flex: 2 1 480px; min-width: 0; font-size: 0 !important; }
 html.tn-new .tn-home #BannerBlockR { flex: 1 1 280px; width: auto !important; margin: 0 !important; font-size: 0 !important; }
 html.tn-new .tn-home .tn-banners img { display: block; width: 100%; height: auto; border-radius: 12px; }
-html.tn-new .tn-home #News { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; box-sizing: border-box; width: auto !important; padding-right: 356px; overflow: visible !important; }
+html.tn-new .tn-home #News { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); align-content: start; gap: 16px; box-sizing: border-box; width: auto !important; padding-right: 356px; overflow: visible !important; }
 html.tn-new .tn-home #News > .NewsCol, html.tn-new .tn-home #News .NewsList { display: contents !important; }
 html.tn-new .tn-home #News li {
   display: flex;
@@ -1044,18 +1044,16 @@ html.tn-new .tn-home #News li {
   list-style: none !important;
 }
 html.tn-new .tn-home #News li:hover { border-color: #8a1538 !important; box-shadow: 0 4px 16px rgb(41 0 0 / .1) !important; }
-html.tn-new .tn-home #News li > a { display: flex; flex: 1; flex-direction: column; padding: 0 16px 16px; color: #17090d !important; text-align: left; text-decoration: none; }
+html.tn-new .tn-home #News li > a { display: block; flex: 1; padding: 0 16px 16px; color: #17090d !important; text-align: left; text-decoration: none; }
 html.tn-new .tn-home #News li > a * { color: inherit !important; }
-html.tn-new .tn-home #News .NewsList .Photo { width: auto !important; margin: 0 -16px 12px !important; aspect-ratio: 3 / 2; overflow: hidden; }
+html.tn-new .tn-home #News .NewsList .Photo { width: auto !important; margin: 0 -16px 12px !important; aspect-ratio: 378 / 254; overflow: hidden; }
 html.tn-new .tn-home #News .NewsList .Photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-html.tn-new .tn-home #News li.tn-featured { grid-column: span 2; grid-row: span 2; border-top: 4px solid #8a1538 !important; font-size: 22px !important; }
-html.tn-new .tn-home #News li.tn-featured b { font-size: 22px !important; }
-html.tn-new .tn-home #News li.tn-featured .Photo { flex: 1; min-height: 320px; aspect-ratio: auto; }
 html.tn-new .tn-home #NoticesCol { position: absolute; top: 0; right: 0; bottom: 0; float: none !important; width: 340px !important; margin: 0 !important; overflow: auto; }
 html.tn-new .tn-home #Notices ul { margin: 0 !important; padding: 0 !important; list-style: none !important; }
 html.tn-new .tn-home #Notices li { display: block; margin: 0 0 8px !important; border-left: 4px solid #8a1538 !important; font-size: 14px !important; }
 html.tn-new .tn-home #Notices li > a { display: block; padding: 12px 14px; }
-html.tn-new .tn-home #Notices li img { max-width: 100%; height: auto; border-radius: 8px; }
+html.tn-new .tn-home #Notices .Photo { width: auto !important; margin: 0 0 8px !important; }
+html.tn-new .tn-home #Notices li img { display: block; width: 100%; height: auto; border-radius: 8px; }
 html.tn-new .tn-home #Notices h4.Title { margin: 0 0 4px !important; padding: 0 !important; background: none !important; color: #8a1538 !important; font-size: 14px !important; font-weight: 800 !important; text-align: left !important; }
 html.tn-new .tn-home #Notices h4.Title.Alert { color: #c2185b !important; }
 html.tn-new .tn-home #NoticeTitle { margin: 0 0 12px !important; padding: 0 0 8px !important; border-bottom: 2px solid #8a1538; color: #290000 !important; text-shadow: none; }
@@ -1067,21 +1065,17 @@ html.tn-new #TNTU > #SiteMap li { margin: 0 !important; padding: 0 !important; b
 html.tn-new #TNTU > #SiteMap li.Part { break-inside: avoid; margin-bottom: 16px !important; padding: 16px !important; border: 1px solid #eadfe2; border-radius: 12px; background: #faf7f8 !important; }
 html.tn-new #TNTU > #SiteMap h2 { margin: 0 0 8px !important; padding: 0 0 8px !important; border-bottom: 2px solid #8a1538; font-size: 16px !important; }
 html.tn-new #TNTU > #SiteMap h2 a { color: #290000 !important; }
-html.tn-new #TNTU > #SiteMap li li a { display: block; padding: 6px 8px; border-radius: 8px; color: #5f4b51 !important; font-size: 14px; font-weight: 400; text-decoration: none; }
+html.tn-new #TNTU > #SiteMap li li a { background-image: none !important; display: block; padding: 6px 8px; border-radius: 8px; color: #5f4b51 !important; font-size: 14px; font-weight: 400; text-decoration: none; }
 html.tn-new #TNTU > #SiteMap a:hover { background: #fde8ef; color: #8a1538 !important; }
 html.tn-new #TNTU > #SiteMap li.tn-long:not(.tn-open) > ul > li:nth-child(n + 6) { display: none !important; }
 .tn-part-more { display: none; }
 html.tn-new .tn-part-more { display: block; min-height: 44px; margin-top: 4px; padding: 0 8px; border: 0; background: none; color: #8a1538; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
 @media (max-width: 1200px) {
-  html.tn-new .tn-home #News { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-right: 0; }
+  html.tn-new .tn-home #News { padding-right: 0; }
   html.tn-new .tn-home #NoticesCol { position: static; order: -1; grid-column: 1 / -1; width: auto !important; max-height: 420px; }
-  html.tn-new .tn-home #News li.tn-featured { grid-row: auto; }
 }
 @media (max-width: 700px) {
   html.tn-new .tn-home #News { grid-template-columns: minmax(0, 1fr); }
-  html.tn-new .tn-home #News li.tn-featured { grid-column: auto; font-size: 17px !important; }
-  html.tn-new .tn-home #News li.tn-featured b { font-size: 17px !important; }
-  html.tn-new .tn-home #News li.tn-featured .Photo { flex: none; min-height: 0; aspect-ratio: 3 / 2; }
   html.tn-new .tn-home #SubHeaderBox { padding: 0 !important; }
   html.tn-new .tn-home #QuickContacts { justify-content: flex-start; }
 }
@@ -1093,6 +1087,8 @@ html.tn-new #TNTU, html.tn-new #TNTU *, html.tn-new .tn-toggle { font-family: Ma
 
 /* #region e letter */
 html.tn-new #TNTU .BigE, html.tn-new .BigE {
+  line-height: 1 !important;
+  text-indent: 0 !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;

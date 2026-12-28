@@ -25,9 +25,8 @@
     news.parentElement.classList.add('tn-home');
     document.querySelector('#Page > div > div > #SocialNets')?.closest('#Page > div')?.classList.add('tn-tools');
     document.querySelector('#BannerBlockR')?.parentElement.classList.add('tn-banners');
-    news.querySelectorAll('.NewsCol .NewsList').forEach((list, column) => [...list.children].forEach((item, row) => {
+    news.querySelectorAll('.NewsCol .NewsList').forEach(list => [...list.children].forEach((item, row) => {
       item.style.order = row;
-      if (!column && !row) item.classList.add('tn-featured');
     }));
   }
   // #endregion

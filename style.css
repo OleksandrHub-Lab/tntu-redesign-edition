@@ -774,6 +774,37 @@ html.tn-new #Schedule ul.Groups .ExamsAct { color: #1b6b2a !important; }
 }
 /* #endregion */
 
+/* #region unavailable faculties */
+html.tn-new #Schedule #FacultiesFullList li.tn-unavailable {
+  display: flex !important;
+  box-sizing: border-box;
+  height: auto !important;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 24px !important;
+  border: 1px dashed #5f4b51;
+  border-radius: 12px;
+  color: #5f4b51 !important;
+}
+html.tn-new #Schedule #FacultiesFullList li.tn-unavailable::before { content: attr(data-short); font-size: 24px; font-weight: 800; }
+html.tn-new #Schedule #FacultiesFullList li.tn-unavailable::after { content: "Розклад поки недоступний"; font-size: 14px; font-weight: 700; }
+html.tn-new #Schedule #FacultiesList li.tn-unavailable {
+  display: inline-flex !important;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  min-height: 44px;
+  padding: 0 20px !important;
+  border: 1px dashed #5f4b51;
+  border-radius: 10px;
+  color: #5f4b51 !important;
+  font-size: 0 !important;
+}
+html.tn-new #Schedule #FacultiesList li.tn-unavailable::before { content: attr(data-short); font-size: 16px; font-weight: 700; }
+/* #endregion */
+
 /* #region typography */
 html.tn-new #TNTU, html.tn-new #TNTU *, html.tn-new .tn-toggle { font-family: Manrope, system-ui, sans-serif !important; }
 /* #endregion */

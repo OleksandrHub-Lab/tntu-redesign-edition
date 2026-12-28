@@ -76,6 +76,23 @@
   }
   // #endregion
 
+  // #region unavailable faculties
+  const SHORT_NAMES = [
+    ['інженерії машин', 'ФМТ'],
+    ['прикладних інформаційних', 'ФПТ'],
+    ['комп\'ютерно-інформаційних', 'ФІС'],
+    ['економіки', 'ФЕМ'],
+  ];
+
+  document.querySelectorAll('#FacultiesFullList > li, #FacultiesList > li').forEach(item => {
+    if (item.querySelector('a')) return;
+    const name = item.textContent.trim();
+    item.classList.add('tn-unavailable');
+    item.dataset.short = SHORT_NAMES.find(([part]) => name.includes(part))?.[1] ?? name;
+    item.title = `${name}: розклад поки недоступний`;
+  });
+  // #endregion
+
   // #region schedule page
   menu?.querySelectorAll(':scope > li > a').forEach(link => {
     const target = link.getAttribute('href');
